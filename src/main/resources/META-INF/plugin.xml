@@ -4,6 +4,7 @@
     <vendor>JetBrains</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <applicationConfigurable
@@ -43,11 +44,12 @@
     <actions>
         <group id="LLMTemplate.Menu" text="AI Actions" popup="true" icon="AllIcons.Actions.Refresh">
             <add-to-group group-id="EditorPopupMenu" anchor="last"/>
-            <action id="com.intellij.ml.llm.template.actions.ExplainCodeAction"
-                    class="com.intellij.ml.llm.template.actions.ExplainCodeAction"
-                    text="Explain Code"
-                    description="Explains the selected code using AI">
-            </action>
+
+            <!-- Only Analyze for now (as you asked) -->
+            <action id="com.intellij.ml.llm.template.actions.AnalyzeCodeQualityAction"
+                    class="com.intellij.ml.llm.template.actions.AnalyzeCodeQualityAction"
+                    text="Analyze Code Quality"
+                    description="Analyzes the selected code for improvements using AI"/>
         </group>
     </actions>
 
